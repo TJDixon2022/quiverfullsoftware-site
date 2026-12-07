@@ -26,6 +26,9 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
   .card h3 { margin: 0 0 8px; font-size: 18px; }
   .card p { margin: 0; color: var(--soft); font-size: 16px; }
+  a.card.link { display:block; text-decoration:none; color:inherit; border-color: var(--accent); transition: transform .15s, box-shadow .15s; }
+  a.card.link:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.10); }
+  .more { display:block; margin-top: 12px; color: var(--accent); font-weight: 600; font-size: 15px; }
   a { color: var(--accent); }
   footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 </style>
@@ -46,10 +49,11 @@
         <h3>Load bank control</h3>
         <p>Windows applications that operate load banks, step the load, record every reading and produce the report the customer signs.</p>
       </div>
-      <div class="card">
+      <a class="card link" href="studio.html">
         <h3>Licensing and branding</h3>
         <p>Tools that let a manufacturer license its software to rental fleets and end users, under each customer's own name and logo.</p>
-      </div>
+        <span class="more">See Customer Branding Studio &rarr;</span>
+      </a>
       <div class="card">
         <h3>Custom engineering</h3>
         <p>Purpose-built applications for manufacturers of power test equipment, written to fit the machine and the people who run it.</p>

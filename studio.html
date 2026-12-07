@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Branding Studio | QuiverFull Software, Inc.</title>
+<meta name="description" content="Customer Branding Studio lets a load bank manufacturer brand, license and deliver its control software to each customer in one small installer file.">
+<style>
+  :root { --ink:#16202b; --soft:#55626f; --line:#dfe4ea; --accent:#b8860b; --accent-ink:#ffffff;
+          --bg:#fbfaf7; --panel:#ffffff; --navy:#14263a; --navy-ink:#eef1f4; --ok:#2e7d4f; --tint:#f4efe2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#eef1f4; --soft:#a5b0bb; --line:#2c3743; --accent:#e0b040; --accent-ink:#16202b;
+            --bg:#10161d; --panel:#17202a; --navy:#0b121a; --navy-ink:#eef1f4; --ok:#5fc48a; --tint:#1d2630; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+  header { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .mark { font-weight: 700; letter-spacing: .02em; font-size: 18px; color: var(--ink); text-decoration:none; }
+  .mark span { color: var(--accent); }
+  nav a { margin-left: 22px; text-decoration:none; color: var(--soft); font-size: 15px; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { padding: 72px 0 48px; }
+  .eyebrow { font-size: 14px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 16px; }
+  h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.1; margin: 0 0 22px; letter-spacing: -.015em; max-width: 780px; }
+  .lead { font-size: 20px; color: var(--soft); max-width: 680px; margin: 0 0 30px; }
+  .btn { display:inline-block; background: var(--accent); color: var(--accent-ink); text-decoration:none;
+         padding: 13px 24px; border-radius: 8px; font-weight: 600; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-left: 10px; }
+
+  .strip { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0;
+           border:1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 8px 0 0; overflow:hidden; }
+  .strip div { padding: 20px 22px; border-right: 1px solid var(--line); }
+  .strip div:last-child { border-right: 0; }
+  .strip b { display:block; font-size: 26px; letter-spacing:-.01em; }
+  .strip span { color: var(--soft); font-size: 15px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section.first { border-top: 0; }
+  h2 { font-size: clamp(24px, 3.6vw, 32px); line-height:1.2; margin: 0 0 14px; letter-spacing:-.01em; }
+  .sub { color: var(--soft); max-width: 680px; margin: 0 0 32px; }
+
+  .pain { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .pain div { background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .pain h3 { margin: 0 0 6px; font-size: 17px; }
+  .pain p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  .stage { display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items:center; padding: 34px 0; }
+  .stage + .stage { border-top: 1px dashed var(--line); }
+  .stage:nth-of-type(even) .art { order: -1; }
+  .num { display:inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+         align-items:center; justify-content:center; font-weight:700; margin-bottom: 12px; }
+  .stage h3 { font-size: 23px; margin: 0 0 10px; letter-spacing:-.01em; }
+  .stage p { margin: 0 0 12px; color: var(--soft); }
+  .stage ul { margin: 0; padding-left: 20px; color: var(--soft); font-size: 16px; }
+  .stage li { margin-bottom: 5px; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; gap: 22px; } .stage:nth-of-type(even) .art { order: 0; } }
+
+  /* little drawn windows */
+  .win { background: var(--panel); border:1px solid var(--line); border-radius: 10px; overflow:hidden;
+         box-shadow: 0 10px 30px rgba(0,0,0,.08); font-size: 14px; }
+  .bar { background: var(--navy); color: var(--navy-ink); padding: 9px 14px; font-size: 13px; display:flex; justify-content:space-between; }
+  .bar i { font-style: normal; opacity:.6; letter-spacing: 3px; }
+  .body { padding: 16px; }
+  .field { display:flex; gap: 10px; align-items:center; margin-bottom: 9px; }
+  .field label { width: 96px; color: var(--soft); font-size: 13px; flex:none; }
+  .field span { flex:1; border:1px solid var(--line); border-radius: 5px; padding: 5px 9px; background: var(--bg); }
+  .tiles { display:flex; gap: 10px; margin-top: 12px; }
+  .tile { flex:1; border:1px dashed var(--line); border-radius: 8px; padding: 14px 6px; text-align:center; color: var(--soft); font-size: 12px; }
+  .tile b { display:block; font-size: 20px; color: var(--accent); margin-bottom: 2px; }
+  .check { display:flex; gap: 9px; align-items:baseline; margin-bottom: 6px; }
+  .check::before { content: "\2713"; color: var(--ok); font-weight: 700; }
+  .pill { display:inline-block; background: var(--tint); border-radius: 20px; padding: 3px 11px; font-size: 12px; margin: 0 4px 6px 0; }
+  .file { display:flex; align-items:center; gap: 12px; border:1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); margin-top: 12px; }
+  .file .ico { width: 34px; height: 40px; border-radius: 4px; background: var(--accent); flex:none; position:relative; }
+  .file .ico::after { content:""; position:absolute; right:0; top:0; border: 6px solid var(--bg); border-left-color: transparent; border-bottom-color: transparent; }
+  .file small { color: var(--soft); display:block; }
+  .go { margin-top: 14px; text-align:right; }
+  .go span { background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 6px 14px; font-weight: 600; font-size: 13px; }
+  .row { display:flex; justify-content:space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row small { color: var(--soft); }
+  .done { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
+
+  .chain { display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items:stretch; }
+  .chain .who { background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .chain .who h3 { margin: 0 0 6px; font-size: 17px; }
+  .chain .who p { margin: 0; color: var(--soft); font-size: 15px; }
+  .chain .arrow { align-self:center; color: var(--accent); font-size: 24px; }
+  @media (max-width: 760px) { .chain { grid-template-columns: 1fr; } .chain .arrow { transform: rotate(90deg); justify-self:center; } }
+
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  .cta { background: var(--navy); color: var(--navy-ink); border-radius: 14px; padding: 44px 36px; text-align:center; }
+  .cta h2 { color: var(--navy-ink); }
+  .cta p { color: #b9c4cf; max-width: 560px; margin: 0 auto 26px; }
+  footer { padding: 32px 0 48px; color: var(--soft); font-size: 15px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="./">QuiverFull <span>Software</span>, Inc.</a>
+  <nav><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Customer Branding Studio</p>
+    <h1>Your control software, under your customer's name, delivered in one file.</h1>
+    <p class="lead">Studio lets a load bank manufacturer brand its software for each customer, license it, and send a single small installer that either gets everything right or changes nothing. No engineer on site. No phone call to walk someone through folders.</p>
+    <a class="btn" href="#contact">Ask for a demonstration</a><a class="btn ghost" href="#how">See how it works</a>
+  </div>
+
+  <div class="strip">
+    <div><b>1 file</b><span>is all your customer receives</span></div>
+    <div><b>Under 4 MB</b><span>small enough to email</span></div>
+    <div><b>All or nothing</b><span>a failed install changes nothing</span></div>
+    <div><b>5 languages</b><span>for the people who use it</span></div>
+  </div>
+
+  <section class="first">
+    <h2>Branding a machine should not take an engineer.</h2>
+    <p class="sub">Every rental fleet and every large end user wants your software to carry their name. Today that usually means hand-built files, emailed instructions, and a support call when one of them lands in the wrong place.</p>
+    <div class="pain">
+      <div><h3>Files in the wrong folder</h3><p>A logo that is the wrong shape or a licence copied to the wrong place looks like a broken product, and it is your name on the machine.</p></div>
+      <div><h3>Licences nobody can trace</h3><p>Who was issued what, for which edition, and until when? If the answer lives in someone's inbox, it is already lost.</p></div>
+      <div><h3>Every customer is a one-off</h3><p>The tenth branded customer should take ten minutes. Without a tool, it takes as long as the first.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Four stages, from a logo to a running machine.</h2>
+    <p class="sub">Studio is one Windows application. Each stage checks its own work before it lets you move on, so mistakes are caught at your desk and never on your customer's site.</p>
+
+    <div class="stage">
+      <div>
+        <div class="num">1</div>
+        <h3>Prepare the branding</h3>
+        <p>Enter your customer's product name, company, copyright line and address. Drop in their icon, logo and start-up picture.</p>
+        <ul>
+          <li>Pictures are opened and measured as you add them. One that is the wrong kind is refused with a plain reason.</li>
+          <li>A logo that would be stretched or cropped is flagged before it is saved.</li>
+          <li>Save the set, reopen it next year, or copy it as the starting point for the next customer.</li>
+        </ul>
+      </div>
+      <div class="art"><div class="win">
+        <div class="bar"><span>Prepare a set</span><i>···</i></div>
+        <div class="body">
+          <div class="field"><label>Customer</label><span>Northfield Power Rentals</span></div>
+          <div class="field"><label>Product name</label><span>Northfield LoadControl</span></div>
+          <div class="field"><label>Copyright</label><span>© 2026 Northfield Power</span></div>
+          <div class="tiles">
+            <div class="tile"><b>◆</b>Icon</div>
+            <div class="tile"><b>▭</b>Logo</div>
+            <div class="tile"><b>▣</b>Start-up picture</div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="check">Pictures open and fit</div>
+            <div class="check">Nothing refused</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stage">
+      <div>
+        <div class="num">2</div>
+        <h3>Issue the licence</h3>
+        <p>Choose the customer, the edition they have bought and how long it runs. Studio writes a licence that is digitally signed with your key.</p>
+        <ul>
+          <li>A signed licence cannot be edited. Change one character and the software rejects it.</li>
+          <li>Time-limited licences for rentals and trials, with the end date set by you.</li>
+          <li>Every licence is kept in a register, so you can always answer who has what.</li>
+        </ul>
+      </div>
+      <div class="art"><div class="win">
+        <div class="bar"><span>New licence</span><i>···</i></div>
+        <div class="body">
+          <div class="field"><label>Customer</label><span>Northfield Power Rentals</span></div>
+          <div class="field"><label>Edition</label><span>Professional</span></div>
+          <div class="field"><label>Valid until</label><span>30 June 2027</span></div>
+          <div style="margin-top:12px">
+            <span class="pill">Signed</span><span class="pill">Recorded in the register</span><span class="pill">Tamper-evident</span>
+          </div>
+          <div class="go"><span>Issue licence</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stage">
+      <div>
+        <div class="num">3</div>
+        <h3>Build the installer</h3>
+        <p>Pick the customer and press one button. Studio packs the licence and the branding into a single installer file, named for that customer and dated.</p>
+        <ul>
+          <li>Before it builds, Studio rechecks everything: the signature, the customer, the edition, every picture.</li>
+          <li>The file is under 4 MB and needs nothing else installed on the customer's PC.</li>
+          <li>Mail system blocks programs? Tick one box and Studio writes a zipped copy as well.</li>
+        </ul>
+      </div>
+      <div class="art"><div class="win">
+        <div class="bar"><span>Build installer</span><i>···</i></div>
+        <div class="body">
+          <div class="check">Licence verifies</div>
+          <div class="check">Customer matches</div>
+          <div class="check">Branding complete, 5 files</div>
+          <div class="check">Pictures open</div>
+          <div class="file">
+            <div class="ico"></div>
+            <div><b>Setup - Northfield Power Rentals.exe</b><small>3.9 MB · built today</small></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stage">
+      <div>
+        <div class="num">4</div>
+        <h3>Your customer runs it</h3>
+        <p>They double-click the file. It finds your software, places the licence and branding where they belong, then reads everything back to prove it.</p>
+        <ul>
+          <li>If any check fails, it stops and changes nothing. There is no half-installed state to untangle.</li>
+          <li>Whatever was there before is kept in a dated backup, and the last three are retained.</li>
+          <li>The final screen lists what was checked. One button copies that report to send back to you.</li>
+          <li>Running the same file again offers to remove the branding cleanly.</li>
+        </ul>
+      </div>
+      <div class="art"><div class="win">
+        <div class="bar"><span>Setup</span><i>···</i></div>
+        <div class="body">
+          <p class="done">Ready for Northfield Power Rentals</p>
+          <div class="check">Licence placed and identical</div>
+          <div class="check">Branding placed and identical</div>
+          <div class="check">Signature verified</div>
+          <div class="check">Previous files kept in backup</div>
+          <div class="go"><span>Copy details</span></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Everything you have ever sent, in one place.</h2>
+    <p class="sub">Studio keeps a history for each customer: every branding set, every licence and every installer, newest first. When a customer calls two years later, you open their name and see exactly what they are running.</p>
+    <div class="win" style="max-width:640px">
+      <div class="bar"><span>Customer history · Northfield Power Rentals</span><i>···</i></div>
+      <div class="body">
+        <div class="row"><span><b>Installer</b> · licence and branding</span><small>today · 3.9 MB</small></div>
+        <div class="row"><span><b>Licence</b> · Professional, to 30 June 2027</span><small>today</small></div>
+        <div class="row"><span><b>Branding set</b> · icon, logo, start-up picture</span><small>last week</small></div>
+        <div class="row"><span><b>Licence</b> · Professional, to 31 December 2026</span><small>last year</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Built for the way load banks are actually sold.</h2>
+    <p class="sub">A machine rarely stops with the first buyer. Studio is designed around the whole chain, so each party sees its own name and has a licence that matches its agreement.</p>
+    <div class="chain">
+      <div class="who"><h3>You, the manufacturer</h3><p>Brand and license your software for every customer from your own desk.</p></div>
+      <div class="arrow">→</div>
+      <div class="who"><h3>Your customer</h3><p>A rental fleet or distributor whose name appears on the software they hand out.</p></div>
+      <div class="arrow">→</div>
+      <div class="who"><h3>Their customer</h3><p>The site running the test, on a licence that lasts exactly as long as the hire.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does for your business.</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+      <div class="card"><h3>Sell your brand as a feature</h3><p>Offering a customer their own name on the software becomes a ten-minute job you can charge for, not a favour that costs an engineer's afternoon.</p></div>
+      <div class="card"><h3>Fewer support calls</h3><p>The installer checks itself and reports what it did. Most "it doesn't work" calls never happen, and the rest arrive with the details attached.</p></div>
+      <div class="card"><h3>Control over time-limited licences</h3><p>Rental and trial licences end when you say they end. Renewing one is a new file in an email.</p></div>
+      <div class="card"><h3>Nothing leaves your building</h3><p>Studio runs on your PC. Your signing key and your customer list stay with you, and the installer works with no internet connection.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <h2>See it build an installer for one of your customers.</h2>
+      <p>Send us a customer's logo and we will show you the whole path, from an empty form to a branded, licensed machine, in a single short call.</p>
+      <a class="btn" href="mailto:admin@quiverfullsoftware.com?subject=Customer%20Branding%20Studio%20demonstration">admin@quiverfullsoftware.com</a>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 QuiverFull Software, Inc. · Trafford, Pennsylvania, USA · <a href="./">Home</a><br>
+  Customer names and screens on this page are illustrations.</footer>
+</div>
+</body>
+</html>
