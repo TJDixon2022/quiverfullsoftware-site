@@ -31,7 +31,8 @@
   .lead { font-size: 20px; color: var(--soft); max-width: 680px; margin: 0 0 30px; }
   .btn { display:inline-block; background: var(--accent); color: var(--accent-ink); text-decoration:none;
          padding: 13px 24px; border-radius: 8px; font-weight: 600; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-left: 10px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .acts { display:flex; gap: 10px; flex-wrap: wrap; }
 
   .strip { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0;
            border:1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 8px 0 0; overflow:hidden; }
@@ -103,6 +104,61 @@
   .cta h2 { color: var(--navy-ink); }
   .cta p { color: #b9c4cf; max-width: 560px; margin: 0 auto 26px; }
   footer { padding: 32px 0 48px; color: var(--soft); font-size: 15px; }
+
+  /* animated walkthrough */
+  .demo { margin-top: 44px; }
+  .steps { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .steps button { display:block; font: inherit; text-align:left; color: var(--soft); border: 0; border-radius:0;
+                  padding: 13px 4px 0; cursor: pointer; font-size: 15px;
+                  background: linear-gradient(var(--accent), var(--accent)) no-repeat left top / 0% 3px,
+                              linear-gradient(var(--line), var(--line)) no-repeat left top / 100% 3px; }
+  .steps button b { display:block; color: var(--ink); font-size: 16px; }
+  .steps button.done { background-size: 100% 3px, 100% 3px; }
+  .steps button.active { background-size: 100% 3px, 100% 3px; transition: background-size var(--dur, 6s) linear; }
+  .steps button.active b { color: var(--accent); }
+  @media (max-width: 620px) { .steps button span { display:none; } .steps button b { font-size: 14px; } }
+  .player { box-shadow: 0 24px 60px rgba(0,0,0,.14); }
+  .player .bar span::before { content:"Customer Branding Studio  ·  "; opacity:.55; }
+  .scenes { display:grid; }
+  .scene { grid-area: 1 / 1; padding: 22px 24px 24px; font-size: 15px; }
+  .js .scene { opacity:0; visibility:hidden; transition: opacity .35s; }
+  .js .scene.active { opacity:1; visibility:visible; }
+  .scene .cols { display:grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items:start; }
+  @media (max-width: 700px) { .scene .cols { grid-template-columns: 1fr; gap: 14px; } }
+  .scene .field span { min-height: 34px; }
+  .scene .field span.typing::after { content:""; display:inline-block; width:1.5px; height:1em; background: var(--accent); margin-left:1px; vertical-align:-2px; animation: blink .7s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .js [data-s="show"] { opacity:0; transform: translateY(8px) scale(.97); transition: opacity .35s, transform .35s cubic-bezier(.2,1.4,.4,1); }
+  .js [data-s="show"].on { opacity:1; transform:none; }
+  .tile.filled { border-style: solid; border-color: var(--accent); background: var(--tint); color: var(--ink); }
+  .btnish { display:inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 7px 16px; font-weight:600; font-size: 14px; transition: transform .12s, filter .12s; }
+  .btnish.press { transform: scale(.93); filter: brightness(.85); }
+  .seal { display:inline-flex; align-items:center; justify-content:center; width: 108px; height:108px; border-radius:50%; border: 3px double var(--ok); color: var(--ok);
+          font-weight:700; letter-spacing:.14em; font-size: 15px; transform: rotate(-12deg); }
+  .js .seal[data-s="show"] { transform: rotate(-12deg) scale(2.2); transition: opacity .25s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .js .seal[data-s="show"].on { transform: rotate(-12deg) scale(1); }
+  .sig { font: 12px/1.5 Consolas, "Courier New", monospace; color: var(--soft); word-break: break-all; background: var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin-top:12px; min-height: 58px; }
+  .meter { height: 8px; border-radius: 6px; background: var(--line); overflow:hidden; margin: 12px 0 6px; }
+  .meter i { display:block; height:100%; width:0; background: var(--accent); }
+  .meter.fill i { width:100%; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+  .status { color: var(--soft); font-size: 14px; min-height: 22px; }
+  .js .file[data-s="show"] { transform: translateY(14px) scale(.9); }
+  .mini { border:1px solid var(--line); border-radius: 8px; overflow:hidden; background: var(--bg); }
+  .mini .top { display:flex; align-items:center; gap:10px; padding: 9px 12px; background: #6b7783; color:#fff; font-size: 13px; transition: background .6s; }
+  .mini .logo { width: 20px; height:20px; border-radius: 4px; background:#aab3bc; transition: background .6s, transform .6s; flex:none; }
+  .mini .inner { padding: 14px 12px; display:flex; gap: 8px; }
+  .mini .inner u { flex:1; height: 34px; border-radius: 5px; background: var(--line); text-decoration:none; }
+  .mini.branded .top { background: var(--navy); }
+  .mini.branded .logo { background: var(--accent); transform: rotate(45deg); }
+  .mini small { display:block; padding: 0 12px 10px; color: var(--soft); }
+  .caption { text-align:center; color: var(--soft); font-size: 15px; margin-top: 14px; min-height: 24px; }
+  .js .reveal { opacity:0; transform: translateY(22px); transition: opacity .6s, transform .6s; }
+  .js .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal, .js [data-s="show"], .js .seal[data-s="show"] { opacity:1; transform:none; transition:none; }
+    .js .seal[data-s="show"] { transform: rotate(-12deg); }
+    .steps button.active { transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -117,7 +173,7 @@
     <p class="eyebrow">Customer Branding Studio</p>
     <h1>Your control software, under your customer's name, delivered in one file.</h1>
     <p class="lead">Studio lets a load bank manufacturer brand its software for each customer, license it, and send a single small installer that either gets everything right or changes nothing. No engineer on site. No phone call to walk someone through folders.</p>
-    <a class="btn" href="#contact">Ask for a demonstration</a><a class="btn ghost" href="#how">See how it works</a>
+    <div class="acts"><a class="btn" href="#contact">Ask for a demonstration</a><a class="btn ghost" href="#demo">Watch it work</a></div>
   </div>
 
   <div class="strip">
@@ -125,6 +181,106 @@
     <div><b>Under 4 MB</b><span>small enough to email</span></div>
     <div><b>All or nothing</b><span>a failed install changes nothing</span></div>
     <div><b>5 languages</b><span>for the people who use it</span></div>
+  </div>
+
+
+  <div class="demo" id="demo" aria-label="Animated walkthrough of Customer Branding Studio">
+    <div class="steps" role="tablist">
+      <button type="button" data-i="0"><b>1 · Brand</b><span>Name, logo, pictures</span></button>
+      <button type="button" data-i="1"><b>2 · License</b><span>Signed with your key</span></button>
+      <button type="button" data-i="2"><b>3 · Build</b><span>One small installer</span></button>
+      <button type="button" data-i="3"><b>4 · Deliver</b><span>Your customer runs it</span></button>
+    </div>
+    <div class="win player">
+      <div class="bar"><span id="demoTitle">Prepare a set</span><i>···</i></div>
+      <div class="scenes">
+
+        <div class="scene" data-title="Prepare a set" data-cap="Type the customer's details and drop in their pictures. Studio checks each one as it arrives.">
+          <div class="cols">
+            <div>
+              <div class="field"><label>Customer</label><span data-s="type" data-text="Northfield Power Rentals"></span></div>
+              <div class="field"><label>Product name</label><span data-s="type" data-text="Northfield LoadControl"></span></div>
+              <div class="field"><label>Copyright</label><span data-s="type" data-text="© 2026 Northfield Power"></span></div>
+              <div class="tiles">
+                <div class="tile filled" data-s="show"><b>◆</b>Icon</div>
+                <div class="tile filled" data-s="show"><b>▭</b>Logo</div>
+                <div class="tile filled" data-s="show"><b>▣</b>Start-up picture</div>
+              </div>
+            </div>
+            <div>
+              <div class="check" data-s="show">Icon is a real icon file</div>
+              <div class="check" data-s="show">Logo fits without stretching</div>
+              <div class="check" data-s="show">Start-up picture opens</div>
+              <div class="check" data-s="show">Nothing refused</div>
+              <div style="margin-top:14px"><span class="btnish" data-s="press">Save branding set</span></div>
+              <div style="margin-top:12px"><span class="pill" data-s="show">Saved for Northfield Power Rentals</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" data-title="New licence" data-cap="Pick the edition and the end date. The licence is signed, so nobody can alter it afterwards.">
+          <div class="cols">
+            <div>
+              <div class="field"><label>Customer</label><span data-s="type" data-text="Northfield Power Rentals"></span></div>
+              <div class="field"><label>Edition</label><span data-s="type" data-text="Professional"></span></div>
+              <div class="field"><label>Valid until</label><span data-s="type" data-text="30 June 2027"></span></div>
+              <div style="margin-top:14px"><span class="btnish" data-s="press">Issue licence</span></div>
+              <div class="sig" data-s="scramble"></div>
+            </div>
+            <div style="text-align:center">
+              <div class="seal" data-s="show" data-d="700">SIGNED</div>
+              <div style="margin-top:16px">
+                <span class="pill" data-s="show">Recorded in the register</span>
+                <span class="pill" data-s="show">Tamper-evident</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" data-title="Build installer" data-cap="One button. Studio rechecks everything, then packs licence and branding into a single file.">
+          <div class="cols">
+            <div>
+              <div class="check" data-s="show">Licence verifies</div>
+              <div class="check" data-s="show">Customer matches</div>
+              <div class="check" data-s="show">Edition matches</div>
+              <div class="check" data-s="show">Branding complete, 5 files</div>
+              <div class="check" data-s="show">Pictures open</div>
+            </div>
+            <div>
+              <span class="btnish" data-s="press">Build installer</span>
+              <div class="meter" data-s="bar"><i></i></div>
+              <div class="file" data-s="show" data-d="900">
+                <div class="ico"></div>
+                <div><b>Setup - Northfield Power Rentals.exe</b><small>3.9 MB · ready to email</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" data-title="Setup, on your customer's PC" data-cap="Your customer double-clicks. Everything is placed, read back and proven, or nothing is changed.">
+          <div class="cols">
+            <div>
+              <div class="status" data-s="swap" data-init="Double-click to start" data-text="Finding the software…"></div>
+              <div class="meter" data-s="bar"><i></i></div>
+              <div class="check" data-s="show">Licence placed and identical</div>
+              <div class="check" data-s="show">Branding placed and identical</div>
+              <div class="check" data-s="show">Signature verified</div>
+              <div class="check" data-s="show">Previous files kept in backup</div>
+              <p class="done" data-s="show" style="margin-top:12px">Ready for Northfield Power Rentals</p>
+            </div>
+            <div>
+              <div class="mini" data-s="brand">
+                <div class="top"><span class="logo"></span><span class="name">LoadControl</span></div>
+                <div class="inner"><u></u><u></u><u></u></div>
+                <small class="note">Before: the standard look</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <p class="caption" id="demoCap"></p>
   </div>
 
   <section class="first">
@@ -295,5 +451,89 @@
   <footer>&copy; 2026 QuiverFull Software, Inc. · Trafford, Pennsylvania, USA · <a href="./">Home</a><br>
   Customer names and screens on this page are illustrations.</footer>
 </div>
+
+<script>
+(function () {
+  var root = document.documentElement; root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var demo = document.getElementById('demo'); if (!demo) return;
+  var scenes = [].slice.call(demo.querySelectorAll('.scene'));
+  var tabs = [].slice.call(demo.querySelectorAll('.steps button'));
+  var title = document.getElementById('demoTitle'), cap = document.getElementById('demoCap');
+  var token = 0, current = 0, visible = false, started = false;
+  var HEX = '0123456789abcdef';
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+  function rnd(n) { var o = ''; for (var i = 0; i < n; i++) o += HEX[Math.floor(Math.random() * 16)]; return o; }
+
+  function reset(scene) {
+    [].forEach.call(scene.querySelectorAll('[data-s]'), function (el) {
+      var k = el.getAttribute('data-s');
+      el.classList.remove('on', 'fill', 'press', 'typing', 'branded');
+      if (k === 'type' || k === 'scramble') el.textContent = '';
+      if (k === 'swap') el.textContent = el.getAttribute('data-init');
+      if (k === 'brand') { el.querySelector('.name').textContent = 'LoadControl'; el.querySelector('.note').textContent = 'Before: the standard look'; }
+    });
+  }
+  async function run(scene, my) {
+    var els = [].slice.call(scene.querySelectorAll('[data-s]'));
+    await wait(350);
+    for (var i = 0; i < els.length; i++) {
+      if (my !== token) return false;
+      var el = els[i], k = el.getAttribute('data-s');
+      if (k === 'type') {
+        var t = el.getAttribute('data-text'); el.classList.add('typing');
+        if (reduce) el.textContent = t;
+        else for (var c = 1; c <= t.length; c++) { if (my !== token) return false; el.textContent = t.slice(0, c); await wait(26); }
+        el.classList.remove('typing'); await wait(160);
+      } else if (k === 'show') { el.classList.add('on'); await wait(+el.getAttribute('data-d') || 300); }
+      else if (k === 'press') { await wait(250); el.classList.add('press'); await wait(260); el.classList.remove('press'); await wait(200); }
+      else if (k === 'bar') { el.classList.add('fill'); await wait(1300); }
+      else if (k === 'scramble') {
+        for (var n = 0; n < (reduce ? 1 : 14); n++) { if (my !== token) return false; el.textContent = 'signature  ' + rnd(96); await wait(55); }
+      } else if (k === 'swap') { await wait(500); el.textContent = el.getAttribute('data-text'); await wait(500); }
+      else if (k === 'brand') {
+        await wait(400); el.classList.add('branded');
+        el.querySelector('.name').textContent = 'Northfield LoadControl';
+        el.querySelector('.note').textContent = 'After: your customer’s name and logo';
+        await wait(900);
+      }
+    }
+    return true;
+  }
+  async function show(i) {
+    var my = ++token; current = i;
+    scenes.forEach(function (sc, n) { sc.classList.toggle('active', n === i); if (n === i) reset(sc); });
+    tabs.forEach(function (b, n) { b.classList.remove('active'); b.classList.toggle('done', n < i); b.style.removeProperty('--dur'); b.style.transition = n === i ? '' : 'none'; });
+    title.textContent = scenes[i].getAttribute('data-title'); cap.textContent = scenes[i].getAttribute('data-cap');
+    var n = scenes[i].querySelectorAll('[data-s]').length;
+    tabs[i].style.setProperty('--dur', (n * 0.62 + 2.4) + 's');
+    void tabs[i].offsetWidth; tabs[i].classList.add('active');
+    var ok = await run(scenes[i], my); if (!ok) return;
+    if (reduce) return;
+    await wait(2400); if (my !== token) return;
+    if (visible) show((i + 1) % scenes.length); else started = false;
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { started = true; show(+b.getAttribute('data-i')); }); });
+  var pending = [].slice.call(document.querySelectorAll('.stage, .pain > div, .card, .who, section > .win, .cta'));
+  var vh = function () { return window.innerHeight || root.clientHeight; };
+  pending = pending.filter(function (el, n) {
+    if (el.getBoundingClientRect().top < vh()) return false;   // already on screen: never hide it
+    el.classList.add('reveal'); el.style.transitionDelay = (n % 3) * 70 + 'ms'; return true;
+  });
+  function check() {
+    var h = vh(), r = demo.getBoundingClientRect();
+    visible = r.top < h * 0.75 && r.bottom > h * 0.25;
+    if (visible && !started) { started = true; show(current); }
+    pending = pending.filter(function (el) {
+      if (el.getBoundingClientRect().top < h * 0.9) { el.classList.add('in'); return false; }
+      return true;
+    });
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  window.addEventListener('load', check);
+  check();
+})();
+</script>
 </body>
 </html>
