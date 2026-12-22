@@ -14,3 +14,15 @@ Ruled by Tim Dixon. Every editor, human or AI, follows these.
 | Keep the domain file | `CNAME` is `www.quiverfullsoftware.com` (two L's). |
 
 The site is published by GitHub Pages from `main`.
+
+## Promises the site makes, as Tim ruled them (2026-12-22)
+
+| Promise | Tim's words, in short |
+|---|---|
+| Quote | Written scope and firm price within 5 business days |
+| Delivery | Two weeks to two months, depending on complexity |
+| Code access | The customer has permanent read-only access to their private GitHub repository (source, installers, documentation), and may copy it and change it elsewhere |
+| Licence | Software for the customer's own use has a perpetual licence that never expires |
+| Reselling | Through Customer Branding Studio, a separate product |
+
+Change none of these without Tim's ruling.
