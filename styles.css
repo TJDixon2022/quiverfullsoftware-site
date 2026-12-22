@@ -65,6 +65,7 @@
 .evidence-text{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:17px}
 .evidence-text p{margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;color:var(--ink)}
 .evidence-text p strong{font-size:.95rem}
+.evidence-note{margin:0;padding-top:15px;border-top:1px solid #e1e9ec;font-weight:600;color:var(--ink)}
 .draft-tag{display:inline-block;color:#875a00;background:#fff7e3;border:1px dashed #d8bb6e;border-radius:4px;font-size:.84rem;font-weight:600;line-height:1.35;padding:3px 6px;margin-top:4px}
 .evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .evidence-grid>div{background:#f7fafb;border:1px solid #e1e9ec;border-radius:8px;padding:13px;min-width:0}
