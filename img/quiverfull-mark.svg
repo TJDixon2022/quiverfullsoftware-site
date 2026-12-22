@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QuiverFull mark">
+  <g transform="rotate(-15 32 32)">
+    <!-- Three distinct arrows. -->
+    <g fill="none" stroke="#173e50" stroke-width="3.6" stroke-linecap="round">
+      <path d="m17 13 9 23"/>
+      <path d="M30 8v28"/>
+      <path d="m44 13-9 23"/>
+    </g>
+    <g fill="#d9a127">
+      <path d="m13 4 13 10-7.5-.3-4.6 5.7Z"/>
+      <path d="m30 1 7.5 12.5-7.5-3.1-7.5 3.1Z"/>
+      <path d="m48 4-.9 15.4-4.6-5.7-7.5.3Z"/>
+    </g>
+    <!-- A tall, tapered quiver with a gold rim and angled inlay. -->
+    <path fill="#173e50" d="M17 25h27l-2.8 32c-.2 3.2-2.2 5-5.6 5h-9.9c-3.4 0-5.4-1.8-5.6-5Z"/>
+    <path fill="#326477" d="m19.6 47.5 22.8-10.4-.9 9-21 9.7Z"/>
+    <path fill="#d9a127" d="M15 25a2 2 0 0 1 2-2h27a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2Z"/>
+  </g>
+</svg>
